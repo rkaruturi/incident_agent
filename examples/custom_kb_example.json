@@ -1,0 +1,113 @@
+{
+    "custom_alerts": {
+        "high_cpu_usage": {
+            "symptoms": [
+                "cpu usage above",
+                "high cpu",
+                "cpu spike",
+                "cpu at 100%",
+                "processor maxed out"
+            ],
+            "root_causes": [
+                "Runaway process consuming CPU",
+                "Infinite loop in application code",
+                "DDoS attack or traffic spike",
+                "Inefficient algorithm or query",
+                "Insufficient server resources"
+            ],
+            "remediation_steps": [
+                "Identify top CPU consuming processes: top or htop",
+                "Check for runaway processes: ps aux --sort=-%cpu | head",
+                "Kill problematic process if identified: kill -9 <PID>",
+                "Review application logs for errors or loops",
+                "Scale horizontally (add more servers) if traffic spike",
+                "Optimize inefficient code or queries",
+                "Restart affected service as temporary fix",
+                "Monitor CPU usage after mitigation"
+            ],
+            "prevention": [
+                "Set up CPU usage alerts (threshold: 80%)",
+                "Implement auto-scaling based on CPU metrics",
+                "Profile application code regularly",
+                "Use rate limiting for API endpoints",
+                "Implement circuit breakers for external calls"
+            ],
+            "severity": "high",
+            "impact": "System slowdown, potential service unavailability, poor user experience"
+        },
+        "ssl_certificate_expired": {
+            "symptoms": [
+                "certificate expired",
+                "ssl error",
+                "certificate not valid",
+                "https not working",
+                "cert validation failed"
+            ],
+            "root_causes": [
+                "SSL/TLS certificate expired",
+                "Certificate not renewed on time",
+                "Auto-renewal failed",
+                "Wrong certificate installed"
+            ],
+            "remediation_steps": [
+                "Check certificate expiry: openssl x509 -in cert.pem -noout -dates",
+                "Renew certificate immediately (Let's Encrypt: certbot renew)",
+                "Update web server configuration with new certificate",
+                "Restart web server: systemctl restart nginx/apache",
+                "Verify certificate is valid: curl -v https://yourdomain.com",
+                "Clear browser cache and test",
+                "Update certificate on load balancer/CDN if applicable"
+            ],
+            "prevention": [
+                "Set up automatic certificate renewal (cron job)",
+                "Enable certificate expiry alerts (30 days before)",
+                "Use managed SSL services (AWS Certificate Manager, CloudFlare)",
+                "Document certificate renewal process",
+                "Test renewal process in staging environment"
+            ],
+            "severity": "critical",
+            "impact": "Website/API inaccessible via HTTPS, security warnings to users, loss of trust"
+        }
+    },
+    "kubernetes": {
+        "pod_crashloopbackoff": {
+            "symptoms": [
+                "crashloopbackoff",
+                "pod is restarting",
+                "pod crash",
+                "container restart",
+                "backoff restarting failed"
+            ],
+            "root_causes": [
+                "Application crashing on startup",
+                "Missing environment variables or secrets",
+                "Configuration error in deployment",
+                "Resource limits too low (OOMKilled)",
+                "Failed liveness/readiness probe",
+                "Permission issues with volumes"
+            ],
+            "remediation_steps": [
+                "Check pod status: kubectl get pod <pod-name>",
+                "View pod logs: kubectl logs <pod-name> --previous",
+                "Describe pod for events: kubectl describe pod <pod-name>",
+                "Check if OOMKilled: look for 'OOMKilled' in events",
+                "Increase memory limits if OOMKilled",
+                "Review environment variables and secrets",
+                "Fix application startup code if crashing",
+                "Adjust liveness/readiness probe timing",
+                "Check volume permissions and mounts",
+                "Delete and recreate pod: kubectl delete pod <pod-name>"
+            ],
+            "prevention": [
+                "Set appropriate resource requests and limits",
+                "Implement proper health check endpoints",
+                "Test deployments in staging with same config",
+                "Use init containers for dependency checks",
+                "Monitor pod restart metrics",
+                "Implement proper error handling in application startup"
+            ],
+            "severity": "high",
+            "impact": "Service unavailable, deployment failure, resource waste from constant restarts"
+        }
+    }
+}

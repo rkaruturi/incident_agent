@@ -1,0 +1,117 @@
+# Example DevOps Incident Runbook
+
+## Database Connection Issues
+
+### Symptoms
+- Connection timeout errors
+- "Cannot connect to database" messages
+- Application unable to access data
+- Connection pool exhausted
+
+### Root Causes
+1. Database server is down or unreachable
+2. Network connectivity problems between app and DB
+3. Connection pool configuration issues
+4. Firewall blocking database port
+5. Authentication credentials expired or invalid
+
+### Immediate Actions
+1. Check database server status: `systemctl status postgresql`
+2. Verify database is listening: `netstat -an | grep 5432`
+3. Test connection from app server: `psql -h dbhost -U username -d database`
+4. Check application logs for detailed error messages
+5. Verify credentials are correct and not expired
+
+### Detailed Remediation Steps
+1. **Verify Database Server**
+   - SSH to database server
+   - Check if database process is running
+   - Review database logs for errors
+   - Restart database if needed: `systemctl restart postgresql`
+
+2. **Check Network Connectivity**
+   - Ping database server from application server
+   - Verify firewall rules allow port 5432 (or your DB port)
+   - Check security groups in cloud environment
+   - Test with telnet: `telnet dbhost 5432`
+
+3. **Review Connection Pool**
+   - Check current pool size vs max connections
+   - Look for connection leaks in application code
+   - Increase max_connections if needed
+   - Restart application to reset pool
+
+4. **Validate Credentials**
+   - Ensure password hasn't expired
+   - Check user permissions on database
+   - Verify connection string is correct
+   - Test manual connection with credentials
+
+### Prevention
+- Implement database connection health checks
+- Set up monitoring for connection pool metrics
+- Configure alerts for database downtime
+- Use connection pooling best practices
+- Implement automatic failover to replica
+
+### Impact
+Critical - Application cannot access data, service unavailability
+
+---
+
+## High Memory Usage
+
+### Symptoms
+- Memory usage above 90%
+- Out of memory errors
+- Application slowness
+- Process killed by OOM killer
+
+### Root Causes
+1. Memory leak in application code
+2. Inefficient caching strategy
+3. Large data sets loaded into memory
+4. Insufficient server resources
+5. Gradle/build processes consuming memory
+
+### Immediate Actions
+1. Identify top memory consumers: `top` or `htop`
+2. Check for memory leaks: `ps aux --sort=-%mem | head`
+3. Restart affected service as temporary fix
+4. Clear application caches if applicable
+5. Scale horizontally if traffic spike
+
+### Detailed Remediation Steps
+1. **Analyze Memory Usage**
+   - Use `free -h` to check available memory
+   - Check swap usage with `vmstat`
+   - Profile application with memory profiler
+   - Generate heap dump for analysis
+
+2. **Identify Memory Leaks**
+   - Review recent code changes
+   - Check for unclosed database connections
+   - Look for unbounded cache growth
+   - Verify object disposal in code
+
+3. **Optimize Resource Usage**
+   - Increase memory allocation if legitimate usage
+   - Implement cache eviction policies
+   - Add memory limits to containers
+   - Optimize data structures
+
+4. **Long-term Fix**
+   - Add memory monitoring and alerts
+   - Implement proper resource cleanup
+   - Use profiling tools regularly
+   - Set appropriate JVM heap sizes
+
+### Prevention
+- Set up memory usage alerts (threshold: 80%)
+- Implement proper cache size limits
+- Regular memory profiling in staging
+- Use memory leak detection tools
+- Code reviews for resource management
+
+### Impact
+High - Performance degradation, potential service crashes

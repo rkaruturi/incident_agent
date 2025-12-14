@@ -1,0 +1,25 @@
+2024-12-11 14:23:15 INFO Application started successfully
+2024-12-11 14:23:16 INFO Database connection established
+2024-12-11 14:23:18 WARNING High memory usage detected: 85%
+2024-12-11 14:25:32 ERROR Connection to database failed: timeout after 30s
+2024-12-11 14:25:33 ERROR Failed to execute query: table 'users' does not exist
+2024-12-11 14:25:34 CRITICAL Application crash - NullPointerException in auth module
+2024-12-11 14:25:35 ERROR Stack trace:
+  File "/app/auth.py", line 142, in authenticate
+    user = db.get_user(username)
+  File "/app/database.py", line 67, in get_user
+    return self.connection.query(sql)
+AttributeError: 'NoneType' object has no attribute 'query'
+2024-12-11 14:26:12 INFO Attempting automatic recovery
+2024-12-11 14:26:15 ERROR Recovery failed: unable to reconnect to database
+2024-12-11 14:27:01 WARNING Retry attempt 1/3
+2024-12-11 14:27:05 ERROR Connection refused: database server not responding
+2024-12-11 14:28:00 WARNING Retry attempt 2/3
+2024-12-11 14:28:03 ERROR Timeout: no response from database after 30s
+2024-12-11 14:29:00 WARNING Retry attempt 3/3
+2024-12-11 14:29:02 CRITICAL Maximum retry attempts reached - shutting down
+2024-12-11 14:30:15 INFO Application restarted
+2024-12-11 14:30:18 WARNING Configuration missing: API_KEY not set
+2024-12-11 14:30:20 ERROR Failed to load environment variables from .env file
+2024-12-11 14:30:22 ERROR Authentication service unavailable
+2024-12-11 14:31:45 INFO Manual intervention required
